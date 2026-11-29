@@ -1,83 +1,65 @@
-E-Commerce Business Analytics Dashboard
-An end-to-end e-commerce analytics project built using the Brazilian Olist dataset. This project explores sales performance, customer behaviour, product categories, seller performance, and delivery operations through SQL analysis and an interactive Streamlit dashboard.
+# Olist E-Commerce Business Analytics
 
-Dashboard Preview
-Dashboard Overview
+An analytics dashboard for a Brazilian online marketplace. The project imports Olist's public CSV data into MySQL, answers business questions in SQL, and visualizes sales and operations in Streamlit.
 
-Business Objectives
-Analyse overall sales and revenue performance.
-Identify top-performing product categories.
-Understand customer purchasing patterns.
-Evaluate seller performance.
-Analyse delivery performance and customer reviews.
-Track monthly revenue trends.
-Tech Stack
-Python – Data processing and dashboard development
-MySQL – Data storage and SQL analysis
-Pandas – Data manipulation
-Streamlit – Interactive dashboard
-Plotly – Data visualisation
-Git & GitHub – Version control
-Key Dashboard Metrics
-Metric	Result
-Delivered Orders	96,478
-Customers	96,095
-Revenue	₹266,037,466
-Average Order Value	₹2,757
-Values shown are from the dashboard screenshot and may depend on the selected date range.
+![Overview of the Olist analytics dashboard](reports/dashboard_overview.png)
 
-Key Business Insights
-Health and Beauty was the highest-selling product category in the category analysis, with approximately ₹21.27 million in sales.
-Monthly revenue increased substantially during the period shown in the dashboard.
-The dashboard provides separate views for category analysis, seller performance, customer experience, and monthly revenue.
-Dashboard Analysis
-Monthly Revenue
-Monthly Revenue
+## What the dashboard covers
 
-Product Category Analysis
-Category Analysis
+| View | Business question |
+| --- | --- |
+| [Monthly revenue](reports/monthly_revenue.png) | How do delivered-order payments change over time? |
+| [Product categories](reports/category_analysis.png) | Which categories generate the most item sales? |
+| [Seller performance](reports/seller_performance.png) | Which sellers lead by sales and order volume? |
+| [Customer experience](reports/customer_experience.png) | How do deliveries and review scores vary? |
+| [Business insights](reports/business_Insights.png) | Which month and category stand out? |
 
-Seller Performance
-Seller Performance
+**Stack:** Python · MySQL · SQLAlchemy · pandas · Streamlit · Plotly
 
-Customer Experience
-Customer Experience
+## Run locally
 
-Business Insights
-Business Insights
+1. Clone this repo, then open it in a terminal:
 
-Currency Conversion
-The original dataset uses Brazilian Real (BRL). For easier interpretation, revenue is displayed in Indian Rupees (INR), using an approximate fixed conversion rate of ₹17.25 per BRL.
+   ```bash
+   git clone https://github.com/rstgpavitra11-dev/E-Commerce-Business-Analytics.git
+   cd E-Commerce-Business-Analytics
+   python -m venv .venv
+   ```
 
-Project Structure
-ecommerce-analytics/
-├── app/
-│   └── dashboard.py
-├── data/
-│   └── raw/
-├── reports/
-│   ├── dashboard_overview.png
-│   ├── monthly_revenue.png
-│   ├── category_analysis.png
-│   ├── seller_performance.png
-│   ├── customer_experience.png
-│   └── business_Insights.png
-├── scripts/
-├── sql/
-│   └── 01_business_analysis.sql
-├── .gitignore
-├── README.md
-└── requirements.txt
-How to Run
-Clone this repository.
-Create and activate a Python virtual environment.
-Install dependencies using pip install -r requirements.txt.
-Configure your local MySQL database and connection settings.
-Run the dashboard:
-streamlit run app/dashboard.py
-Dataset
-Brazilian E-Commerce Public Dataset by Olist.
+   Activate the environment with `source .venv/bin/activate` on macOS/Linux or `.\.venv\Scripts\Activate.ps1` in PowerShell, then run `python -m pip install -r requirements.txt`.
 
-Author
-Pavitra Rastogi
+2. Start MySQL 8+ and create a dedicated schema:
 
+   ```sql
+   CREATE DATABASE ecommerce_analytics CHARACTER SET utf8mb4;
+   ```
+
+   Copy `.env.example` to `.env` and enter the credentials of a MySQL user allowed to create and populate tables in that schema. Use a read-only user for the dashboard if you run it separately. Never commit `.env`.
+
+3. Download the [Brazilian E-Commerce Public Dataset by Olist](https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce). Extract the CSVs into `data/raw/` without renaming them. The [loader](scripts/load_data.py) lists the eight required files. Raw data is not bundled.
+
+4. From the repository root, import the data and start the dashboard:
+
+   ```bash
+   python -m scripts.load_data
+   python -m streamlit run app/dashboard.py
+   ```
+
+   Use `python -m scripts.load_data --replace` only if you intend to overwrite the existing Olist tables. To explore the queries independently, open [the SQL workbook](sql/01_business_analysis.sql) in MySQL after importing the data. If you chose another schema name, change its opening `USE` statement.
+
+## Reading the numbers
+
+- The source data is in BRL. INR values use a fixed illustrative conversion of **₹17.25 per BRL**, not a live exchange rate.
+- Headline revenue sums payments for delivered orders. Category and seller sales sum item prices and cover the full delivered history, so they are not directly comparable with date-filtered headline revenue.
+- Screenshots are sample outputs from the original project, not a live report.
+
+## Project files
+
+- `app/dashboard.py`: Streamlit dashboard
+- `scripts/`: database configuration, CSV import, and monthly revenue export
+- `sql/01_business_analysis.sql`: standalone SQL queries
+- `reports/`: screenshots and sample monthly revenue export
+
+## Credits
+
+Academic team project by **Pavitra Rastogi** and **Ujjwal Pandey**. The [original repository](https://github.com/UjjwalPandey-boop/ecommerce-business-analytics) was published by Ujjwal. Dataset provided by Olist.
