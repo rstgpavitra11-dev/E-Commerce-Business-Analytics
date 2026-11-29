@@ -60,6 +60,3 @@ An analytics dashboard for a Brazilian online marketplace. The project imports O
 - `sql/01_business_analysis.sql`: standalone SQL queries
 - `reports/`: screenshots and sample monthly revenue export
 
-## Credits
-
-Academic team project by **Pavitra Rastogi** and **Ujjwal Pandey**. The [original repository](https://github.com/UjjwalPandey-boop/ecommerce-business-analytics) was published by Ujjwal. Dataset provided by Olist.
